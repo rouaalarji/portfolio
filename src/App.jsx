@@ -5,6 +5,8 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
+import Journey from './components/Journey'
+import Contact from './components/Contact'
 
 export default function App() {
   const [lang, setLang] = useState(() => {
@@ -24,14 +26,25 @@ export default function App() {
     return () => io.disconnect()
   }, [])
 
+  // Barre de progression de lecture en haut de page
+  const [prog, setProg] = useState(0)
+  useEffect(() => {
+    const f = () => setProg(window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight))
+    window.addEventListener('scroll', f)
+    return () => window.removeEventListener('scroll', f)
+  }, [])
+
   const t = T[lang]
   return (
     <>
+      <div className="prog" style={{ transform: `scaleX(${prog})` }} />
       <Navbar t={t} lang={lang} onToggle={() => setLang(lang === 'fr' ? 'en' : 'fr')} />
       <Hero t={t} />
       <About t={t} />
       <Skills t={t} />
       <Projects t={t} />
+      <Journey t={t} />
+      <Contact t={t} />
       <footer className="foot"><div className="container d-flex flex-wrap justify-content-between gap-2">
         <span>© 2026 Roua Alarji</span>
         <span className="d-flex flex-wrap gap-3">

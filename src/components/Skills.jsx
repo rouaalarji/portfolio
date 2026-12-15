@@ -1,13 +1,13 @@
 export default function Skills({ t }) {
   const P = t.pn // noms des projets (traduits)
-  // [catégorie, technologies, projets où elles ont servi] : données tirées de ton CV et de tes rapports
+  // [catégorie, technologies, projets où elles ont servi]
   const rows = [
-    ['langs', ['Python', 'JavaScript', 'TypeScript', 'SQL', 'Java', 'PHP', 'C#', 'Dart'], [P.sf, P.lead, P.cpg, P.avc]],
-    ['web', ['React.js', 'Vite', 'Node.js', 'Express.js', 'NestJS', 'FastAPI', 'Jakarta EE', 'Bootstrap', 'HTML / CSS', 'API REST'], [P.sf, P.lead, P.crm]],
+    ['langs', ['Python', 'JavaScript', 'TypeScript', 'SQL', 'Java', 'PHP', 'C#', 'Dart'], [P.sf, P.ano, P.doc, P.rh, P.cpg, P.avc]],
+    ['web', ['React.js', 'Next.js', 'Vite', 'Node.js', 'Express.js', 'NestJS', 'FastAPI', 'Jakarta EE', 'Bootstrap', 'Tailwind CSS', 'HTML / CSS', 'API REST'], [P.sf, P.rh, P.doc, P.crm]],
     ['mobile', ['Flutter', 'Dart', 'Provider'], [P.avc]],
-    ['ai', ['Machine Learning', 'Deep Learning', 'XGBoost', t.bayes, 'LLM', t.agents], [P.sf, P.lead]],
-    ['db', ['MySQL', 'SQLite', 'Supabase', 'MongoDB'], [P.sf, P.avc, P.cpg]],
-    ['tools', ['Git', 'GitHub', 'Docker', 'Docker Compose', 'Pytest', 'VS Code'], [P.sf, P.lead]],
+    ['ai', ['Machine Learning', 'Deep Learning', 'XGBoost', 'scikit-learn', t.bayes, 'LLM', 'RAG', t.agents], [P.sf, P.rh, P.ano, P.doc, P.lead]],
+    ['db', ['MySQL', 'PostgreSQL', 'SQLite', 'Supabase', 'MongoDB', 'ChromaDB'], [P.sf, P.rh, P.doc, P.avc, P.cpg]],
+    ['tools', ['Git', 'GitHub', 'GitHub Actions', 'Docker', 'Docker Compose', 'Pytest', 'VS Code'], [P.ano, P.doc, P.lead]],
   ]
   return (
     <section id="competences" className="sec alt">
