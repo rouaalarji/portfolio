@@ -44,6 +44,12 @@ export const projects = [
     demo: 'https://fifa-zsyo-kappa.vercel.app/',
     code: 'https://github.com/rouaalarji/fifa',
   },
+  // Les 5 compétences principales
+  // useState : stocker et modifier une valeur.
+  // onClick : détecter un clic.
+// Props : transmettre les données aux composants.
+// filter() : filtrer une liste.
+// map() : afficher plusieurs produits
   {
     title: 'Food App',
     category: 'Interface',
