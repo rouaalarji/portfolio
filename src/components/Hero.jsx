@@ -22,8 +22,8 @@ export default function Hero({ t }) {
             <p className="lead-txt rise" style={d(0.45)}>{t.lead}</p>
             <div className="d-flex flex-wrap gap-3 rise" style={d(0.6)}>
               <a className="btn btn-ink" href="#projets">{t.b1}</a>
-              <a className="btn btn-line" href="/cv-fr.pdf" download>CV Français</a>
-              <a className="btn btn-line" href="/cv-en.pdf" download>CV English</a>
+              <a className="btn btn-line" href="/CV_Roua_Alarji_FR.pdf" target="_blank" rel="noopener noreferrer">CV Français</a>
+              <a className="btn btn-line" href="/CV_Roua_Alarji_EN.pdf" target="_blank" rel="noopener noreferrer">CV English</a>
             </div>
           </div>
           <div className="col-lg-5 order-1 order-lg-2">

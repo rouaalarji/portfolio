@@ -6,7 +6,7 @@ export default function Projects({ t }) {
   // Pour ajouter un projet : une entrée ici + un bloc dans i18n.js + (option) des images public/img/<id>-1.jpg ...
   const cases = [
     { id: 'sf', tab: 'Save Food', title: 'Save Food', github: 'https://github.com/rouaalarji/savefood-pfa-project', tags: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'Python', 'XGBoost', 'LLaMA 3', 'Groq'], ...t.sf },
-    { id: 'doc', github: 'https://github.com/rouaalarji/documind-ai', tags: ['Next.js', 'TypeScript', 'Tailwind', 'FastAPI', 'PostgreSQL', 'ChromaDB', 'Groq', 'Docker'], ...t.doc },
+    { id: 'doc', video: '/video/documind-demo.mp4', poster: '/video/documind-poster.jpg', github: 'https://github.com/rouaalarji/documind-ai', tags: ['Next.js', 'TypeScript', 'Tailwind', 'FastAPI', 'PostgreSQL', 'ChromaDB', 'Groq', 'Docker'], ...t.doc },
     { id: 'ano', github: 'https://github.com/rouaalarji/it-anomaly-detection', tags: ['Python', 'pandas', 'scikit-learn', 'FastAPI', 'Docker', 'GitHub Actions'], ...t.ano },
     { id: 'rh', github: 'https://github.com/rouaalarji/app_cpg', tags: ['React', 'Node.js', 'Express.js', 'MySQL', 'Bootstrap', 'Groq'], ...t.rh },
     { id: 'cpg', tab: 'CPG Métlaoui', tags: ['PHP', 'MySQL', 'Bootstrap', 'JavaScript', 'HTML / CSS', 'XAMPP'], ...t.cpg },
@@ -17,7 +17,7 @@ export default function Projects({ t }) {
   return (
     <section id="projets" className="sec">
       <div className="container">
-        <h2 className="sect reveal">{t.projT}</h2>
+        <div className="shead reveal"><span>03</span><h2>{t.projT}</h2></div>
 
         <div className="ptabs reveal" role="tablist">
           {cases.map((x) => (
@@ -48,6 +48,14 @@ export default function Projects({ t }) {
               </div>
             </div>
           </div>
+
+          {/* Vidéo de démonstration (si le projet en a une) */}
+          {c.video && (
+            <>
+              <h4 className="lbl">{t.demo}</h4>
+              <video className="vid" controls preload="metadata" playsInline poster={c.poster}><source src={c.video} type="video/mp4" /></video>
+            </>
+          )}
 
           <h4 className="lbl">{t.lp[2]}</h4>
           <div className="arch">

@@ -3,7 +3,7 @@ export default function Journey({ t }) {
   return (
     <section id="parcours" className="sec alt">
       <div className="container">
-        <h2 className="sect reveal">{t.parT}</h2>
+        <div className="shead reveal"><span>04</span><h2>{t.parT}</h2></div>
         <div className="tl">
           {t.steps.map(([per, type, title, place, text]) => (
             <div className={'tstep reveal ' + type} key={per + title}>
