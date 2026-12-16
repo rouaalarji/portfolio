@@ -1,15 +1,21 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export default function Projects({ t }) {
   const [zoom, setZoom] = useState(null)   // image agrandie, ex. "rh-2"
   const [active, setActive] = useState('sf') // onglet affiché
+  // Reçoit l'événement envoyé par les cartes de compétences et ouvre l'étude de cas demandée
+  useEffect(() => {
+    const h = (e) => setActive(e.detail)
+    window.addEventListener('open-project', h)
+    return () => window.removeEventListener('open-project', h)
+  }, [])
   // Pour ajouter un projet : une entrée ici + un bloc dans i18n.js + (option) des images public/img/<id>-1.jpg ...
   const cases = [
     { id: 'sf', tab: 'Save Food', title: 'Save Food', github: 'https://github.com/rouaalarji/savefood-pfa-project', tags: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'Python', 'XGBoost', 'LLaMA 3', 'Groq'], ...t.sf },
     { id: 'doc', video: '/video/documind-demo.mp4', poster: '/video/documind-poster.jpg', github: 'https://github.com/rouaalarji/documind-ai', tags: ['Next.js', 'TypeScript', 'Tailwind', 'FastAPI', 'PostgreSQL', 'ChromaDB', 'Groq', 'Docker'], ...t.doc },
     { id: 'ano', github: 'https://github.com/rouaalarji/it-anomaly-detection', tags: ['Python', 'pandas', 'scikit-learn', 'FastAPI', 'Docker', 'GitHub Actions'], ...t.ano },
     { id: 'rh', github: 'https://github.com/rouaalarji/app_cpg', tags: ['React', 'Node.js', 'Express.js', 'MySQL', 'Bootstrap', 'Groq'], ...t.rh },
-    { id: 'cpg', tab: 'CPG Métlaoui', tags: ['PHP', 'MySQL', 'Bootstrap', 'JavaScript', 'HTML / CSS', 'XAMPP'], ...t.cpg },
+    { id: 'cpg', tab: 'CPG Métlaoui', github: 'https://github.com/Rouaarji19/cpg_gestion', tags: ['PHP', 'MySQL', 'Bootstrap', 'JavaScript', 'HTML / CSS', 'XAMPP'], ...t.cpg },
   ]
   const c = cases.find((x) => x.id === active)
   const cols = c.cols || [[c.arch[0]], [c.arch[1]], c.arch.slice(2)] // colonnes du schéma d'architecture
@@ -88,11 +94,12 @@ export default function Projects({ t }) {
 
         <h3 className="others reveal">{t.others}</h3>
         <div className="row g-4">
-          {t.more.map(([ti, da, tx, tags]) => (
+          {t.more.map(([ti, da, tx, tags, gh]) => (
             <div className="col-lg-4 reveal" key={ti}>
               <div className="pcard">
                 <small>{da}</small><h4>{ti}</h4><p>{tx}</p>
                 <div className="d-flex flex-wrap gap-2">{tags.map((x) => <span className="tg" key={x}>{x}</span>)}</div>
+                {gh && <a className="pgh" href={gh} target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>}
               </div>
             </div>
           ))}

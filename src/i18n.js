@@ -36,6 +36,7 @@ export const T = {
     fNote: 'Le message s’ouvre dans votre application e-mail, prêt à être envoyé.', fSubj: 'Portfolio – message de ',
     skillsT: 'Compétences',
     sk: { langs: 'Langages', web: 'Développement web', mobile: 'Mobile', ai: 'Intelligence artificielle', db: 'Bases de données', tools: 'Outils' },
+    flipHint: 'Où je l’ai utilisé', flipBack: 'Retourner la carte',
     agentsS: 'Agents IA',
     bayes: 'Optimisation bayésienne', agents: 'Agents IA (LangGraph, Groq, Llama 3)',
     used: 'Utilisé dans', pn: { sf: 'Save Food', lead: 'Agent IA', avc: 'Application AVC', cpg: 'CPG Métlaoui', crm: 'CRM Sfectoria', rh: 'CPG Redeyef', ano: 'Anomalies IT', doc: 'DocuMind AI' },
@@ -121,7 +122,7 @@ export const T = {
     more: [
       ['Agent IA de qualification de leads', 'Novembre 2026', 'Un agent qui transforme un message client en fiche CRM : extraction par LLM validée par Pydantic, score de qualification explicable et validation humaine avant écriture. Évalué sur 300 messages synthétiques, avec 33 tests automatisés.', ['LangGraph', 'FastAPI', 'React', 'Groq', 'Docker']],
       ['Gestion des dossiers AVC', 'Mai 2026', 'Application mobile de suivi des patients et de leurs dossiers, avec authentification, synchronisation cloud Supabase, stockage local SQLite et génération de rapports PDF.', ['Flutter', 'Dart', 'Supabase', 'SQLite']],
-      ['CRM de Sfectoria', 'Janvier – Avril 2024', 'Interfaces React.js et backend NestJS (TypeScript) d’une application de gestion de la relation client.', ['React', 'NestJS', 'TypeScript']],
+      ['CRM de Sfectoria', 'Janvier – Avril 2024', 'Interfaces React.js et backend NestJS (TypeScript) d’une application de gestion de la relation client.', ['React', 'NestJS', 'TypeScript'], 'https://github.com/Rouaarji19/CRM'],
     ],
   },
   en: {
@@ -161,6 +162,7 @@ export const T = {
     fNote: 'The message opens in your email app, ready to send.', fSubj: 'Portfolio – message from ',
     skillsT: 'Skills',
     sk: { langs: 'Languages', web: 'Web development', mobile: 'Mobile', ai: 'Artificial intelligence', db: 'Databases', tools: 'Tools' },
+    flipHint: 'Where I used it', flipBack: 'Flip back',
     agentsS: 'AI agents',
     bayes: 'Bayesian optimization', agents: 'AI agents (LangGraph, Groq, Llama 3)',
     used: 'Used in', pn: { sf: 'Save Food', lead: 'AI agent', avc: 'Stroke app', cpg: 'CPG Métlaoui', crm: 'Sfectoria CRM', rh: 'CPG Redeyef', ano: 'IT anomalies', doc: 'DocuMind AI' },
@@ -246,7 +248,7 @@ export const T = {
     more: [
       ['AI lead qualification agent', 'November 2026', 'An agent that turns a customer message into a CRM record: LLM extraction validated by Pydantic, an explainable qualification score and human validation before writing. Evaluated on 300 synthetic messages, with 33 automated tests.', ['LangGraph', 'FastAPI', 'React', 'Groq', 'Docker']],
       ['Stroke patient records', 'May 2026', 'Mobile application for tracking patients and their records, with authentication, Supabase cloud synchronization, local SQLite storage and PDF report generation.', ['Flutter', 'Dart', 'Supabase', 'SQLite']],
-      ['Sfectoria CRM', 'January – April 2024', 'React.js interfaces and NestJS (TypeScript) backend of a customer relationship management application.', ['React', 'NestJS', 'TypeScript']],
+      ['Sfectoria CRM', 'January – April 2024', 'React.js interfaces and NestJS (TypeScript) backend of a customer relationship management application.', ['React', 'NestJS', 'TypeScript'], 'https://github.com/Rouaarji19/CRM'],
     ],
   },
 }
