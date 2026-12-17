@@ -13,7 +13,7 @@ export default function Projects({ t }) {
   const cases = [
     { id: 'cg', github: 'https://github.com/rouaalarji/codeguard-ai', tags: ['React', 'TypeScript', 'Tailwind', 'FastAPI', 'PostgreSQL', 'Docker', 'Ruff', 'Bandit', 'Groq', 'Pytest'], ...t.cg },
     { id: 'sf', tab: 'Save Food', title: 'Save Food', github: 'https://github.com/rouaalarji/savefood-pfa-project', tags: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'Python', 'XGBoost', 'LLaMA 3', 'Groq'], ...t.sf },
-    { id: 'doc', video: '/video/documind-demo.mp4', poster: '/video/documind-poster.jpg', github: 'https://github.com/rouaalarji/documind-ai', tags: ['Next.js', 'TypeScript', 'Tailwind', 'FastAPI', 'PostgreSQL', 'ChromaDB', 'Groq', 'Docker'], ...t.doc },
+    { id: 'doc', video: '/video/documind-demo.mp4', poster: '/video/documind-poster.jpg', github: 'https://github.com/rouaalarji/documind-ai', tags: ['Next.js', 'TypeScript', 'Tailwind', 'FastAPI', 'PostgreSQL', 'ChromaDB', 'PyMuPDF', 'Groq', 'Docker', 'GitHub Actions'], ...t.doc },
     { id: 'ano', github: 'https://github.com/rouaalarji/it-anomaly-detection', tags: ['Python', 'pandas', 'scikit-learn', 'FastAPI', 'Docker', 'GitHub Actions'], ...t.ano },
     { id: 'rh', github: 'https://github.com/rouaalarji/app_cpg', tags: ['React', 'Node.js', 'Express.js', 'MySQL', 'Bootstrap', 'Groq'], ...t.rh },
     { id: 'cpg', tab: 'CPG Métlaoui', github: 'https://github.com/Rouaarji19/cpg_gestion', tags: ['PHP', 'MySQL', 'Bootstrap', 'JavaScript', 'HTML / CSS', 'XAMPP'], ...t.cpg },

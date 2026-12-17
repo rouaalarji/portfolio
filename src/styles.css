@@ -220,24 +220,33 @@ h2.sect::after{content:"";height:1px;width:80px;background:var(--acc)}
 .pgh:hover span{transform:translate(3px,-3px)}
 
 
-/* ===== Navigation sobre ===== */
-.nv{position:fixed;top:0;left:0;right:0;z-index:1000;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-.nv.s{background:rgba(248,246,243,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:var(--line)}
-.nv-in{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 28px;height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.nv-brand{font:600 1.3rem "Playfair Display",serif;letter-spacing:.01em;color:var(--ink)}
-.nv-brand i{font-style:normal;color:var(--rose)}
-.nv-links{display:flex;gap:30px}
-.nv-links a{position:relative;padding:6px 0;font-size:.88rem;font-weight:500;color:var(--mute);transition:color .25s}
-.nv-links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
-.nv-links a:hover,.nv-links a.on{color:var(--ink)}
-.nv-links a:hover::after,.nv-links a.on::after{transform:scaleX(1)}
-.nv-right{display:flex;align-items:center;gap:20px}
-.nv-lang{display:flex;align-items:center;gap:4px}
-.nv-lang button{border:0;background:none;padding:2px 3px;font:600 .8rem Inter,sans-serif;letter-spacing:.06em;color:var(--mute)}
-.nv-lang button.on{color:var(--ink);border-bottom:1px solid var(--ink)}
-.nv-lang span{color:var(--line)}
-.nv-cv{background:var(--ink);color:var(--bg);border-radius:2px;padding:9px 22px;font:600 .8rem Inter,sans-serif;letter-spacing:.04em;transition:background .25s,transform .25s}
-.nv-cv:hover{background:var(--acc);color:#fff;transform:translateY(-1px)}
+/* ===== Navigation : une seule barre ===== */
+/* Le fond flou est sur ::before (et non sur la barre) pour que le menu mobile et le robot restent bien positionnés */
+.nv{position:fixed;top:0;left:0;right:0;z-index:1000;transition:box-shadow .3s}
+.nv::before{content:"";position:absolute;inset:0;z-index:0;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:background .3s}
+.nv.s{box-shadow:0 8px 28px rgba(43,35,80,.09)}
+.nv.o::before{background:#fff}
+.nv-in{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:0 28px;height:76px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:28px;transition:height .3s}
+.nv.s .nv-in{height:64px}
+.nv-brand{display:flex;align-items:center;gap:12px;color:var(--ink)}
+.nv-logo{width:42px;height:42px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 1.05rem "Playfair Display",serif;letter-spacing:.02em;transition:transform .3s,background .3s}
+.nv-logo i{font-style:normal;color:#ff9cc3}
+.nv-brand:hover .nv-logo{transform:rotate(-6deg);background:var(--acc)}
+.nv-tx{display:flex;flex-direction:column;line-height:1.1}
+.nv-n{font:600 1.18rem "Playfair Display",serif;letter-spacing:.01em}
+.nv-tx small{margin-top:4px;font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.nv-links{position:relative;justify-self:center;display:flex;gap:2px}
+.nv-links a{padding:10px 16px;border-radius:8px;font-size:.88rem;font-weight:500;color:var(--mute);transition:color .25s,background .25s}
+.nv-links a:hover{color:var(--ink);background:rgba(91,63,158,.07)}
+.nv-links a.on{color:var(--ink)}
+.nv-ind{position:absolute;left:0;bottom:3px;height:2px;border-radius:2px;background:var(--acc);transition:transform .45s cubic-bezier(.4,.2,.2,1),width .45s cubic-bezier(.4,.2,.2,1),opacity .3s}
+.nv-right{display:flex;align-items:center;gap:14px}
+.nv-av{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#faf8ff;border-radius:999px;padding:6px 14px;font-size:.74rem;font-weight:600;color:var(--ink);white-space:nowrap}
+.nv-lang{display:flex;background:#f1eaff;border-radius:999px;padding:3px}
+.nv-lang button{border:0;background:none;border-radius:999px;padding:5px 12px;font:600 .74rem Inter,sans-serif;letter-spacing:.06em;color:var(--mute);transition:background .25s,color .25s,box-shadow .25s}
+.nv-lang button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(43,35,80,.14)}
+.nv-cv{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:8px;padding:10px 20px;font:600 .8rem Inter,sans-serif;letter-spacing:.04em;transition:background .25s,transform .25s,box-shadow .25s}
+.nv-cv:hover{background:var(--acc);color:#fff;transform:translateY(-1px);box-shadow:0 8px 18px rgba(91,63,158,.3)}
 .nv-burger{display:none;width:40px;height:40px;border:0;background:none;position:relative;padding:0}
 .nv-burger span{position:absolute;left:9px;right:9px;height:2px;background:var(--ink);transition:transform .3s,top .3s}
 .nv-burger span:first-child{top:15px}
@@ -245,15 +254,30 @@ h2.sect::after{content:"";height:1px;width:80px;background:var(--acc)}
 .nv.o .nv-burger span:first-child{top:19px;transform:rotate(45deg)}
 .nv.o .nv-burger span:last-child{top:19px;transform:rotate(-45deg)}
 .nv-m{display:none}
+@media(max-width:1180px){.nv-av{display:none}}
 @media(max-width:900px){
-  .nv-links,.nv-lg{display:none}
+  .nv-in{grid-template-columns:1fr auto;padding:0 20px;height:68px}
+  .nv.s .nv-in{height:60px}
+  .nv-links,.nv-lg,.nv-tx small{display:none}
   .nv-burger{display:block}
-  .nv-in{padding:0 20px}
-  .nv.o{background:var(--bg)}
-  .nv.o .nv-m{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;padding:104px 28px 40px;background:var(--bg);overflow:auto}
+  .nv.o .nv-m{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;padding:100px 28px 40px;background:var(--bg);overflow:auto}
   .nv-m a{font:600 2rem "Playfair Display",serif;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
   .nv-mb{margin-top:26px}
 }
+.hero{padding-top:130px}
+
+/* ===== Robot qui salue (apparaît au clic sur le menu) ===== */
+.bot{position:fixed;top:84px;width:220px;z-index:1001;pointer-events:none;display:flex;flex-direction:column;align-items:center;animation:botlife 2.8s cubic-bezier(.2,.8,.2,1) both}
+.bot svg{width:84px;height:auto;filter:drop-shadow(0 8px 14px rgba(43,35,80,.22))}
+.bot-b{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 15px;margin-bottom:10px;font:600 .82rem Inter,sans-serif;color:var(--ink);text-align:center;box-shadow:0 10px 26px rgba(43,35,80,.16)}
+.bot-b::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+@keyframes botlife{0%{opacity:0;transform:translateY(-18px) scale(.6)}12%{opacity:1;transform:translateY(0) scale(1.06)}18%{transform:translateY(0) scale(1)}86%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-10px) scale(.9)}}
+.bot .arm{transform-origin:68px 68px;animation:wave .42s ease-in-out .35s 6 alternate}
+@keyframes wave{from{transform:rotate(-14deg)}to{transform:rotate(24deg)}}
+.bot .eye{transform-box:fill-box;transform-origin:center;animation:blink 2.4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.bot .led{animation:ledp .9s infinite alternate}
+@keyframes ledp{from{opacity:.45}to{opacity:1}}
 
 /* ===== Compétences : liste de catégories + orbite d'outils ===== */
 .sk2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:start}
