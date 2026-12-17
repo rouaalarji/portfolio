@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 
 export default function Projects({ t }) {
   const [zoom, setZoom] = useState(null)   // image agrandie, ex. "rh-2"
-  const [active, setActive] = useState('sf') // onglet affiché
+  const [active, setActive] = useState('cg') // onglet affiché
   // Reçoit l'événement envoyé par les cartes de compétences et ouvre l'étude de cas demandée
   useEffect(() => {
     const h = (e) => setActive(e.detail)
@@ -11,6 +11,7 @@ export default function Projects({ t }) {
   }, [])
   // Pour ajouter un projet : une entrée ici + un bloc dans i18n.js + (option) des images public/img/<id>-1.jpg ...
   const cases = [
+    { id: 'cg', github: 'https://github.com/rouaalarji/codeguard-ai', tags: ['React', 'TypeScript', 'Tailwind', 'FastAPI', 'PostgreSQL', 'Docker', 'Ruff', 'Bandit', 'Groq', 'Pytest'], ...t.cg },
     { id: 'sf', tab: 'Save Food', title: 'Save Food', github: 'https://github.com/rouaalarji/savefood-pfa-project', tags: ['React.js', 'Node.js', 'Express.js', 'MySQL', 'Python', 'XGBoost', 'LLaMA 3', 'Groq'], ...t.sf },
     { id: 'doc', video: '/video/documind-demo.mp4', poster: '/video/documind-poster.jpg', github: 'https://github.com/rouaalarji/documind-ai', tags: ['Next.js', 'TypeScript', 'Tailwind', 'FastAPI', 'PostgreSQL', 'ChromaDB', 'Groq', 'Docker'], ...t.doc },
     { id: 'ano', github: 'https://github.com/rouaalarji/it-anomaly-detection', tags: ['Python', 'pandas', 'scikit-learn', 'FastAPI', 'Docker', 'GitHub Actions'], ...t.ano },
